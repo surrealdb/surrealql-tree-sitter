@@ -5800,6 +5800,44 @@ DEFINE FIELD test ON user PERMISSIONS FOR select NONE, FOR create, update FULL
         (Keyword)
         (Literal)))))
 
+==========================================================
+define :: A trailing comma after the last permission group
+==========================================================
+
+DEFINE TABLE t PERMISSIONS FOR select FULL,;
+DEFINE TABLE t PERMISSIONS FOR select NONE, FOR create FULL, COMMENT "x";
+
+---
+
+(SurrealQL
+  (DefineStatement
+    (Keyword)
+    (Keyword)
+    (Ident)
+    (PermissionsForClause
+      (Keyword)
+      (PermissionGroup
+        (Keyword)
+        (Keyword)
+        (Literal))))
+  (DefineStatement
+    (Keyword)
+    (Keyword)
+    (Ident)
+    (PermissionsForClause
+      (Keyword)
+      (PermissionGroup
+        (Keyword)
+        (Keyword)
+        (None))
+      (PermissionGroup
+        (Keyword)
+        (Keyword)
+        (Literal)))
+    (CommentClause
+      (Keyword)
+      (String))))
+
 ==============================
 alter :: Alter table if exists
 ==============================

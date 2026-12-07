@@ -2212,10 +2212,12 @@ export default grammar({
 					alias($._kw_none, $.None),
 					alias($._kw_full, $.Literal),
 					// The engine takes the groups with or without commas
-					// between them: `FOR select NONE, FOR create FULL`.
+					// between them: `FOR select NONE, FOR create FULL`. It eats
+					// one comma after every group, so a trailing one is valid.
 					seq(
 						$.PermissionGroup,
 						repeat(seq(optional(','), $.PermissionGroup)),
+						optional(','),
 					),
 				),
 			),

@@ -226,3 +226,30 @@ LET $a: array<int, + 3> = []
           (Number
             (Int)))))
     (Array)))
+
+==============================================
+define :: A permission group needs its own FOR
+==============================================
+
+-- The engine eats one comma after a group and stops unless FOR follows:
+--   Unexpected token `CREATE`, expected the query to end
+DEFINE TABLE t PERMISSIONS FOR select FULL, create WHERE true
+
+---
+
+(SurrealQL
+  (Comment)
+  (Comment)
+  (ERROR
+    (DefineStatement
+      (Keyword)
+      (Keyword)
+      (Ident)
+      (PermissionsForClause
+        (Keyword)
+        (PermissionGroup
+          (Keyword)
+          (Keyword)
+          (Literal))))
+    (Keyword))
+  (Bool))
